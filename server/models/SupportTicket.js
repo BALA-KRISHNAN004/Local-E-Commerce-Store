@@ -1,0 +1,14 @@
+const mongoose = require('mongoose');
+
+const ticketSchema = new mongoose.Schema({
+    name: { type: String, required: true },
+    email: { type: String, required: true },
+    message: { type: String, required: true },
+    status: { type: String, required: true, default: 'Open' },
+}, {
+    timestamps: true
+});
+
+const SupportTicket = mongoose.model('SupportTicket', ticketSchema);
+
+module.exports = SupportTicket;
